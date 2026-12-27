@@ -273,12 +273,12 @@ Friend Class frmCtlLCARS
     Private Sub frmCtlLCARS_Load(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles MyBase.Load
         If blnDebug = False Then On Error Resume Next
         Dim intCnt As Integer
-        blnFontBold = CBool(GetSetting("FreeSCAN", "Settings", "CONFont1Bold", "False"))
-        strFontName = GetSetting("FreeSCAN", "Settings", "CONFont1", "MS Sans Serif")
-        intFontSize = Val(GetSetting("FreeSCAN", "Settings", "CONFont1Size", "12"))
-        blnFontUl = CBool(GetSetting("FreeSCAN", "Settings", "CONFont1UL", "False"))
-        blnFontItalic = CBool(GetSetting("FreeSCAN", "Settings", "CONFont1Italic", "False"))
-        dblFontColour = CDbl(GetSetting("FreeSCAN", "Settings", "CONFont1Colour", CStr(&H99FF)))
+        blnFontBold = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1Bold", "False"))
+        strFontName = AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1", "MS Sans Serif")
+        intFontSize = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1Size", "12"))
+        blnFontUl = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1UL", "False"))
+        blnFontItalic = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1Italic", "False"))
+        dblFontColour = CDbl(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont1Colour", CStr(&H99FF)))
         ApplyFontStyle()
         'For intCnt = 0 To imgKey.Count - 1
         '    imgKey(intCnt) = PicKeyUp(intCnt)
@@ -459,11 +459,11 @@ Friend Class frmCtlLCARS
             intFontSize = .Font.Size
         End With
 
-        SaveSetting("FreeSCAN", "Settings", "CONFont1Bold", CStr(blnFontBold))
-        SaveSetting("FreeSCAN", "Settings", "CONFont1", strFontName)
-        SaveSetting("FreeSCAN", "Settings", "CONFont1Size", CStr(intFontSize))
-        SaveSetting("FreeSCAN", "Settings", "CONFont1UL", CStr(blnFontUl))
-        SaveSetting("FreeSCAN", "Settings", "CONFont1Italic", CStr(blnFontItalic))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1Bold", CStr(blnFontBold))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1", strFontName)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1Size", CStr(intFontSize))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1UL", CStr(blnFontUl))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1Italic", CStr(blnFontItalic))
 
         ApplyFontStyle()
         frmCtlSetup.Timer_Renamed.Enabled = True
@@ -523,7 +523,7 @@ Friend Class frmCtlLCARS
             .ShowDialog()
             dblFontColour = System.Drawing.ColorTranslator.ToOle(.Color)
         End With
-		SaveSetting("FreeSCAN", "Settings", "CONFont1Colour", CStr(dblFontColour))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont1Colour", CStr(dblFontColour))
 		ApplyFontStyle()
 		frmCtlSetup.Timer_Renamed.Enabled = True
 	End Sub
@@ -567,7 +567,7 @@ Friend Class frmCtlLCARS
 			mnuToolsNegDlyEnable.Checked = True
 		End If
 		frmCtlSetup.blnNegDelay = mnuToolsNegDlyEnable.Checked
-		SaveSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(mnuToolsNegDlyEnable.Checked))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(mnuToolsNegDlyEnable.Checked))
 	End Sub
 	Sub UpdateMenuCaption()
 		
@@ -590,7 +590,7 @@ Friend Class frmCtlLCARS
 		End If
 		
 		frmCtlSetup.sngMaxScanTime = sngTime
-		SaveSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(sngTime))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(sngTime))
 		UpdateMenuCaption()
 	End Sub
 	

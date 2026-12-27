@@ -18,40 +18,40 @@ Public Class frmRecord
     Private outputFilename As String
     Public blnRecFault As Boolean = False
     Const MaxRecDev As Integer = 16
-    Public MaxRecTime As Integer = CInt(GetSetting("FreeSCAN", "Settings", "MaxRecTime", "500"))
+    Public MaxRecTime As Integer = CInt(AppSettings.GetSetting("FreeSCAN", "Settings", "MaxRecTime", "500"))
     Public MinRecTime As Single = 0.5
     Public HangRecTime As Single = 1
     Public RecDevID As Integer = -2
     Public RecDev(MaxRecDev, 6) As String ' 0=Manuf,1=Name,2=PNPDeviceID,3=ProductName
-    Public iHangTime As Integer = CInt(GetSetting("FreeSCAN", "Settings", "HangTime", "3"))
+    Public iHangTime As Integer = CInt(AppSettings.GetSetting("FreeSCAN", "Settings", "HangTime", "3"))
     Public LastDirUsed As String = Nothing
     Public DefaultExt As String = ".mp3"
     Public RecDefaultDir As String = System.Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)
     Public RecDefaultName As String = "%hit% %time% %system% %chan% %name%"
-    Public RecFileName As String = GetSetting("FreeSCAN", "Settings", "RecFile", RecDefaultName) 'Default format for recorded file name
-    Public RecDirName As String = GetSetting("FreeSCAN", "Settings", "RecDir", RecDefaultDir) 'Dir to save files to
+    Public RecFileName As String = AppSettings.GetSetting("FreeSCAN", "Settings", "RecFile", RecDefaultName) 'Default format for recorded file name
+    Public RecDirName As String = AppSettings.GetSetting("FreeSCAN", "Settings", "RecDir", RecDefaultDir) 'Dir to save files to
     Public FinalMP3Name As String = Nothing
-    Public bOneDirPerDay As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "OneDirPerDay", "1")) 'create a new dir every day
-    Public bSysDir As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "SysDir", "1")) 'create a dir for each system
+    Public bOneDirPerDay As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "OneDirPerDay", "1")) 'create a new dir every day
+    Public bSysDir As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "SysDir", "1")) 'create a dir for each system
     Public bWaveDeviceValid As Boolean = False
     Sub SetupRec()
         'Debug  - check where we are
         Dim pState As String
-        pState = GetSetting("FreeSCAN", "Settings", "Stage", "3")
+        pState = AppSettings.GetSetting("FreeSCAN", "Settings", "Stage", "3")
 
         'If state is not 3 (status OK), abort with error'
         If pState <> "3" Then
             Console.WriteLine("frmRecord.SetupRec:Aborting, pstate is bad")
             ' Exit Sub
         End If
-        SaveSetting("FreeSCAN", "Settings", "Stage", "0")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "0")
         'Sets up recording variables & the dialog box
 
         Dim bFault As Boolean = False
         Dim DevID As Integer = 0
         Dim sBuff As String = Nothing
-        Dim RecOn As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "RecOn", "0"))
-        Dim iSavedDevID As Integer = CInt(GetSetting("FreeSCAN", "Settings", "RecDevID", "-1"))
+        Dim RecOn As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "RecOn", "0"))
+        Dim iSavedDevID As Integer = CInt(AppSettings.GetSetting("FreeSCAN", "Settings", "RecDevID", "-1"))
         'First, get a list of recording devices, if there are any
         Dim sCMDLine As String = VB.Command()
 
@@ -90,7 +90,7 @@ Public Class frmRecord
         sCMDLine = UCase(sCMDLine)
         If InStr(sCMDLine, "/NOSOUND") <> 0 Then
             Console.WriteLine("NOSOUND - Aborting sound setup")
-            SaveSetting("FreeSCAN", "Settings", "Stage", "3")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "3")
             Exit Sub
 
         End If
@@ -105,13 +105,13 @@ Public Class frmRecord
                     Console.WriteLine("frmRecord.SetupRec:Found device " & RecDev(DevID, 0))
                     cmbDevList.Items.Add(RecDev(DevID, 0))
                     If DevID >= MaxRecDev Then
-                        SaveSetting("FreeSCAN", "Settings", "Stage", "3")
+                        AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "3")
                         Exit For
                     End If
                 Next
             End If
             If cmbDevList.Items.Count = 0 Then
-                SaveSetting("FreeSCAN", "Settings", "Stage", "3")
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "3")
                 Exit Sub
             End If
 
@@ -131,7 +131,7 @@ Public Class frmRecord
             MessageBox.Show("An error occurred while detecting recording devices: " & err.Message)
             bFault = True
         End Try
-        SaveSetting("FreeSCAN", "Settings", "Stage", "3")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "3")
     End Sub
     Function GenFileName() As String
         'This generates a recording file name ready to be fed back to the recording
@@ -253,7 +253,7 @@ Public Class frmRecord
 
         Catch ex As Exception
             Console.WriteLine("frmRecord:StartRec:" & ex.Message.ToString)
-            SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
             DisableRec()
             MsgBox(ex.Message & " Recording has been disabled.")
 
@@ -293,7 +293,7 @@ Public Class frmRecord
             End If
             bWaveDeviceValid = False
         Catch ex As Exception
-            SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
             If Not blnRecFault Then MsgBox(ex.Message & " Error code #0x006502")
             chkRecord.Checked = False
             blnRecFault = True 'this is to keep a million msgboxes from popping up
@@ -372,7 +372,7 @@ Public Class frmRecord
             Exit Sub
         End If
         StopRec()
-        SaveSetting("FreeSCAN", "Settings", "MaxRecTime", CStr(iTime))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "MaxRecTime", CStr(iTime))
         MaxRecTime = iTime
         sBuff = txtFileName.Text
         sBuff = Trim(sBuff)
@@ -383,29 +383,29 @@ Public Class frmRecord
             sBuff = RecDefaultName
         End If
         RecFileName = sBuff
-        SaveSetting("FreeSCAN", "Settings", "RecFile", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "RecFile", sBuff)
         'Save default device
-        SaveSetting("FreeSCAN", "Settings", "RecDevID", CStr(RecDevID))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "RecDevID", CStr(RecDevID))
 
         'Save Default Dir
         RecDirName = txtDefaultDir.Text
-        SaveSetting("FreeSCAN", "Settings", "RecDir", RecDirName)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "RecDir", RecDirName)
 
 
         'Save daydir
-        SaveSetting("FreeSCAN", "Settings", "OneDirPerDay", CStr(MakeBinary(CStr(chkDayDir.CheckState))))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "OneDirPerDay", CStr(MakeBinary(CStr(chkDayDir.CheckState))))
         bOneDirPerDay = chkDayDir.Checked
 
         'should we create one dir per system?
-        SaveSetting("FreeSCAN", "Settings", "SysDir", CStr(MakeBinary(CStr(chkSysDir.CheckState))))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SysDir", CStr(MakeBinary(CStr(chkSysDir.CheckState))))
         bSysDir = chkSysDir.Checked
 
         'setup enable/disable recording
-        SaveSetting("FreeSCAN", "Settings", "RecOn", CStr(MakeBinary(CStr(chkRecord.CheckState))))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "RecOn", CStr(MakeBinary(CStr(chkRecord.CheckState))))
 
         'hang time
         iHangTime = trkHangTime.Value
-        SaveSetting("FreeSCAN", "Settings", "Hangtime", CStr(iHangTime))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Hangtime", CStr(iHangTime))
     End Sub
 
     Private Sub cmdClose_VisibleChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles cmdClose.VisibleChanged
@@ -455,7 +455,7 @@ Public Class frmRecord
         Dim ShellCode As String
         If sDir <> Nothing Then
             Try
-                ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", sDir, "", "", 1))
+                ShellCode = CStr(ShellExecute(Me.Handle, "open", sDir, "", "", 1))
             Catch ex As Exception
 
             End Try
@@ -465,7 +465,7 @@ Public Class frmRecord
 
     Public Sub DisableRec()
 
-        SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "RecOn", "0")
 
         chkRecord.CheckState = 0
         My.Application.DoEvents()
@@ -475,7 +475,7 @@ Public Class frmRecord
 
     Private Sub cmdRefresh_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmdRefresh.Click
         'Attempt to redetect soundcards...
-        SaveSetting("FreeSCAN", "Settings", "Stage", "3")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Stage", "3")
         SetupRec()
     End Sub
 End Class

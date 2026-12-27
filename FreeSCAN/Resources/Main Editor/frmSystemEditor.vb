@@ -5,7 +5,7 @@ Friend Class lblSiteNote
 	Inherits System.Windows.Forms.Form
 	Dim blnSuccess As Boolean
 	Public blnBusy As Boolean
-    Public WarnDelete As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "DeleteWarn", "1"))
+    Public WarnDelete As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "DeleteWarn", "1"))
     Dim blnUserCancel As Boolean
 	Dim blnStartup As Boolean
 	Dim blnLoadCmdLine As Boolean
@@ -18,9 +18,9 @@ Friend Class lblSiteNote
 	Public strMode As String
     Public blnSkipGroup As Boolean 'skip making courtesy groups if this is true
     Public blnSkipRedraw As Boolean = False
-    Public blnCheckUpdateStartup As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "CheckUpdateStartup", 0))
-    Public blnSplash As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "Splash", 1))
-    Public blnWarnInvalidFreq As Boolean = MakeBoolean(GetSetting("FreeSCAN", "Settings", "WarnInvalidFreq", 1))
+    Public blnCheckUpdateStartup As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "CheckUpdateStartup", 0))
+    Public blnSplash As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "Splash", 1))
+    Public blnWarnInvalidFreq As Boolean = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "WarnInvalidFreq", 1))
     Sub BuildGridArray()
         'Build up the intGridSel variable, which is an array
         'of all currently selected rows, depending on the grid
@@ -367,10 +367,10 @@ criticerror:
         'loads the recent file list
         Dim strBuff(3) As String
         Dim intCnt As Integer
-        strBuff(0) = GetSetting("FreeSCAN", "Settings", "File0", "")
-        strBuff(1) = GetSetting("FreeSCAN", "Settings", "File1", "")
-        strBuff(2) = GetSetting("FreeSCAN", "Settings", "File2", "")
-        strBuff(3) = GetSetting("FreeSCAN", "Settings", "File3", "")
+        strBuff(0) = AppSettings.GetSetting("FreeSCAN", "Settings", "File0", "")
+        strBuff(1) = AppSettings.GetSetting("FreeSCAN", "Settings", "File1", "")
+        strBuff(2) = AppSettings.GetSetting("FreeSCAN", "Settings", "File2", "")
+        strBuff(3) = AppSettings.GetSetting("FreeSCAN", "Settings", "File3", "")
         For intCnt = 0 To 3
             mnuLastFile(intCnt).Visible = False
             If strBuff(intCnt) <> "" Then
@@ -387,10 +387,10 @@ criticerror:
         Dim intCnt As Integer
         Dim strSw(5) As String
         Dim blnFound As Boolean
-        strBuff(0) = GetSetting("FreeSCAN", "Settings", "File0", "")
-        strBuff(1) = GetSetting("FreeSCAN", "Settings", "File1", "")
-        strBuff(2) = GetSetting("FreeSCAN", "Settings", "File2", "")
-        strBuff(3) = GetSetting("FreeSCAN", "Settings", "File3", "")
+        strBuff(0) = AppSettings.GetSetting("FreeSCAN", "Settings", "File0", "")
+        strBuff(1) = AppSettings.GetSetting("FreeSCAN", "Settings", "File1", "")
+        strBuff(2) = AppSettings.GetSetting("FreeSCAN", "Settings", "File2", "")
+        strBuff(3) = AppSettings.GetSetting("FreeSCAN", "Settings", "File3", "")
 
         'is the file in the list already?
         For intCnt = 0 To 3
@@ -439,13 +439,13 @@ criticerror:
         'saves file list to registery
 
         
-        SaveSetting("FreeSCAN", "Settings", "File0", F1)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "File0", F1)
         
-        SaveSetting("FreeSCAN", "Settings", "File1", F2)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "File1", F2)
         
-        SaveSetting("FreeSCAN", "Settings", "File2", F3)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "File2", F3)
         
-        SaveSetting("FreeSCAN", "Settings", "File3", F4)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "File3", F4)
     End Sub
 	Sub SetFormCaption()
 		If blnDebug = True Then
@@ -541,7 +541,7 @@ criticerror:
         RadioSetting(41) = CStr(0) 'repeater find
         RadioSetting(42) = CStr(1) 'tape out
         RadioSetting(43) = "1111110000000000" 'searching screen bands
-        WarnDelete = Val(GetSetting("FreeSCAN", "Settings", "DeleteWarn", "1"))
+        WarnDelete = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "DeleteWarn", "1"))
         RadioSetting(74) = "Tone Out 1	Tone Out 2	Tone Out 3	Tone Out 4	Tone Out 5	Tone Out 6	Tone Out 7	Tone Out 8	Tone Out 9	Tone Out 10																																				"
         RadioSetting(75) = "0	0	0	0	0	0	0	0	0	0																																				"
         RadioSetting(76) = "0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	"
@@ -1061,7 +1061,7 @@ abort:
         NumFreq = GetNumChan(intCurrentSys, intCurrentGroup)
         With grdConvChan
             .Rows.Clear()
-            If GetSetting("FreeSCAN", "Settings", "AltColour", "0") = "1" Then
+            If AppSettings.GetSetting("FreeSCAN", "Settings", "AltColour", "0") = "1" Then
                 'figure it out
                 .AlternatingRowsDefaultCellStyle.BackColor = Color.LightGray
             Else
@@ -1289,7 +1289,7 @@ abort:
             blnQuickDraw = True
         End If
         'determine how many systems need to be drawn
-        SortMode = GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
+        SortMode = AppSettings.GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
         SysOrder = GetSysArray(SortMode)
         intSysCnt = Val(SysOrder(0, 4))
 
@@ -2602,7 +2602,7 @@ abort:
             'blnBusy = True
             ' End If
         End If
-        If Val(GetSetting("FreeSCAN", "Settings", "Blind", "0")) = 1 Then
+        If Val(AppSettings.GetSetting("FreeSCAN", "Settings", "Blind", "0")) = 1 Then
             ActionToolStripMenuItem.Visible = True
         Else
             ActionToolStripMenuItem.Visible = False
@@ -2668,13 +2668,13 @@ abort:
         For x = 2 To 10  ' magic number
             cmbTrnSysType.Items.Add((SysType(x, 0)))
         Next x
-        mnuShowSysType.Checked = MakeBoolean(GetSetting("FreeSCAN", "Settings", "ShowSysType", True))
-        mnuShowQK.Checked = MakeBoolean(GetSetting("FreeSCAN", "Settings", "mnuShowQK", True))
-        mnuHighlightSite.Checked = MakeBoolean(GetSetting("FreeSCAN", "Settings", "mnuHighlightSite", False))
-        mnuGroupHighlight.Checked = MakeBoolean(GetSetting("FreeSCAN", "Settings", "mnuGroupHighlight", False))
-        mnuHighlightTrunkSys.Checked = MakeBoolean(GetSetting("FreeSCAN", "Settings", "mnuHighlightTrunkSys", False))
+        mnuShowSysType.Checked = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "ShowSysType", True))
+        mnuShowQK.Checked = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "mnuShowQK", True))
+        mnuHighlightSite.Checked = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "mnuHighlightSite", False))
+        mnuGroupHighlight.Checked = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "mnuGroupHighlight", False))
+        mnuHighlightTrunkSys.Checked = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "mnuHighlightTrunkSys", False))
         'sorting
-        SortMode = GetSetting("FreeSCAN", "Settings", "SortOrder", "3")
+        SortMode = AppSettings.GetSetting("FreeSCAN", "Settings", "SortOrder", "3")
         Select Case SortMode
             Case "3"
                 mnuTreeSortNone.Checked = True
@@ -2686,7 +2686,7 @@ abort:
                 mnuTreeSortType.Checked = True
         End Select
         Call DrawFavMenu()
-        x = Val(GetSetting("FreeSCAN", "Settings", "QuickDraw", CStr(1)))
+        x = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "QuickDraw", CStr(1)))
         Select Case x
             Case 1 'on
                 mnuQuickDrawOn.Checked = True
@@ -2962,8 +2962,8 @@ abort:
             cmbTrnP25Wait.Items.Add(CStr(x))
             cmbCnvP25Wait.Items.Add(CStr(x))
         Next
-        chkSimpleView.Checked = GetSetting("FreeSCAN", "Settings", "ConvSimple", False)
-        chkTGIDSimpleView.Checked = GetSetting("FreeSCAN", "Settings", "TGIDSimple", False)
+        chkSimpleView.Checked = AppSettings.GetSetting("FreeSCAN", "Settings", "ConvSimple", False)
+        chkTGIDSimpleView.Checked = AppSettings.GetSetting("FreeSCAN", "Settings", "TGIDSimple", False)
         Call chkTGIDSimpleView_Click(Me, Nothing)
         Call chkSimpleView_CheckedChanged(Me, Nothing)
 
@@ -3029,7 +3029,7 @@ abort:
 
         End If
         Dim pState As String
-        pState = GetSetting("FreeSCAN", "Settings", "Stage", "3")
+        pState = AppSettings.GetSetting("FreeSCAN", "Settings", "Stage", "3")
 
         'If state is not 3 (status OK), abort with error'
         If pState = "3" Then
@@ -3037,7 +3037,7 @@ abort:
         End If
         'setup panel width
         Dim pWidth As Integer
-        pWidth = Int(Val(GetSetting("FreeSCAN", "Settings", "PanelWidth", 167)))
+        pWidth = Int(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "PanelWidth", 167)))
         If pWidth < 25 Then
             pWidth = 25
         ElseIf pWidth > 500 Then
@@ -3166,7 +3166,7 @@ abort:
 
             If strVer = "6" Then 'yes, i think?
                 strMsg = SendNetCMD("http://scannow.org/goupdate.txt")
-                ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", strMsg, "", "", 2))
+                ShellCode = CStr(ShellExecute(Me.Handle, "open", strMsg, "", "", 2))
             End If
         ElseIf Val(strVer) = BuildNum Then
             DispStat("You are using the most current version of FreeSCAN")
@@ -3192,7 +3192,7 @@ abort:
     Public Sub mnuHelpOnline_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles mnuHelpOnline.Click
         Dim ShellCode, strSite As String
         strSite = "http://wiki.radioreference.com/index.php/FreeScan_User_Guide"
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", strSite, "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", strSite, "", "", 1))
 
         Me.WindowState = System.Windows.Forms.FormWindowState.Minimized
 
@@ -4045,7 +4045,7 @@ criticerror:
     Public Sub mnuLastFile_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles mnuLastFile.Click
         Dim index As Short = mnuLastFile.GetIndex(eventSender)
         Dim strBuff As String
-        strBuff = GetSetting("FreeSCAN", "Settings", "File" & index, "")
+        strBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "File" & index, "")
         Dim Response As Integer
         blnLoadCmdLine = False
         If Not blnChgSaved Then
@@ -4422,8 +4422,8 @@ criticerror:
             blnSuccess = True
             Me.grdConvChan.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText
             strBuffer = grdConvChan.GetClipboardContent.GetText()
-            My.Computer.Clipboard.Clear()
-            My.Computer.Clipboard.SetText(strBuffer)
+            Clipboard.Clear()
+            Clipboard.SetText(strBuffer)
         ElseIf frmGroupTrunk.Visible = True Then
             'copy trunked channels
             BuildGridArray()
@@ -4446,8 +4446,8 @@ criticerror:
             blnSuccess = True
             Me.grdTGID.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText
             strBuffer = grdTGID.GetClipboardContent.GetText()
-            My.Computer.Clipboard.Clear()
-            My.Computer.Clipboard.SetText(strBuffer)
+            Clipboard.Clear()
+            Clipboard.SetText(strBuffer)
         ElseIf grdTrunkFreq.Visible = True And tabTrunkSite.SelectedIndex = 1 Then
             'copy trunked channels
             strBuffer = ""
@@ -4468,8 +4468,8 @@ criticerror:
             mnuPasteChannel.Text = "Paste (" & intBuff & " Trunk Frequencies)"
             Me.grdTrunkFreq.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText
             strBuffer = grdTrunkFreq.GetClipboardContent.GetText()
-            My.Computer.Clipboard.Clear()
-            My.Computer.Clipboard.SetText((strBuffer))
+            Clipboard.Clear()
+            Clipboard.SetText((strBuffer))
             blnSuccess = True
         Else
             MsgBox("Please select a conventional group, TGID group, or the trunk frequencies you wish to copy.")
@@ -5023,7 +5023,7 @@ criticerror:
         With grdTGID
             .Rows.Clear()
             .RowCount = GetNumChan(intCurrentSys, intCurrentGroup)
-            If GetSetting("FreeSCAN", "Settings", "AltColour", "0") = "1" Then
+            If AppSettings.GetSetting("FreeSCAN", "Settings", "AltColour", "0") = "1" Then
                 'figure it out
                 .AlternatingRowsDefaultCellStyle.BackColor = Color.LightGray
             Else
@@ -6251,7 +6251,7 @@ criticerror:
         ' FileClose(1)
         'blnFileOpen = False
         sFileContents = AppendData("123456789012345678901234567890", False, True)
-        My.Computer.FileSystem.WriteAllText(strFilename, sFileContents, False, System.Text.Encoding.ASCII)
+        System.IO.File.WriteAllText(strFilename, sFileContents, System.Text.Encoding.ASCII)
         blnChgSaved = True
         SetFormCaption()
         If blnDebug Then
@@ -6542,7 +6542,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "mnuGroupHighlight", CStr(.Checked))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "mnuGroupHighlight", CStr(.Checked))
         End With
         DrawSystemTree()
     End Sub
@@ -6556,7 +6556,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "mnuHighlightSite", CStr(.Checked))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "mnuHighlightSite", CStr(.Checked))
         End With
         DrawSystemTree()
     End Sub
@@ -6970,7 +6970,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "QuickDraw", "2")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "QuickDraw", "2")
         End With
     End Sub
 
@@ -6983,7 +6983,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "QuickDraw", "0")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "QuickDraw", "0")
         End With
     End Sub
 
@@ -6996,7 +6996,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "QuickDraw", "1")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "QuickDraw", "1")
         End With
     End Sub
 
@@ -7007,7 +7007,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "mnuShowQK", CStr(.Checked))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "mnuShowQK", CStr(.Checked))
         End With
         DrawSystemTree()
     End Sub
@@ -7024,7 +7024,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "ShowSysType", CStr(.Checked))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "ShowSysType", CStr(.Checked))
         End With
         DrawSystemTree()
     End Sub
@@ -7995,7 +7995,7 @@ criticerror:
         'to avoid blowing the user's mind
         Dim intMde As Boolean
         intMde = chkSimpleView.Checked
-        SaveSetting("FreeSCAN", "Settings", "ConvSimple", intMde)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "ConvSimple", intMde)
         If intMde = True Then
             intMde = False
         Else
@@ -8019,7 +8019,7 @@ criticerror:
         'to avoid blowing the user's mind
         Dim intMde As Boolean
         intMde = chkTGIDSimpleView.Checked
-        SaveSetting("FreeSCAN", "Settings", "TGIDSimple", intMde)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "TGIDSimple", intMde)
         If intMde = True Then
             intMde = False
         Else
@@ -8493,7 +8493,7 @@ criticerror:
         mnuTreeSortQK.Checked = False
         mnuTreeSortType.Checked = False
         mnuTreeSortNone.Checked = False
-        SaveSetting("FreeSCAN", "Settings", "SortOrder", "0") '0=name.1=QK,2=TYPE,3=NONE
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SortOrder", "0") '0=name.1=QK,2=TYPE,3=NONE
         DrawSystemTree()
     End Sub
 
@@ -8506,7 +8506,7 @@ criticerror:
         mnuTreeSortName.Checked = False
         mnuTreeSortType.Checked = False
         mnuTreeSortNone.Checked = False
-        SaveSetting("FreeSCAN", "Settings", "SortOrder", "1") '0=name.1=QK,2=TYPE,3=NONE
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SortOrder", "1") '0=name.1=QK,2=TYPE,3=NONE
         DrawSystemTree()
     End Sub
 
@@ -8519,7 +8519,7 @@ criticerror:
         mnuTreeSortName.Checked = False
         mnuTreeSortQK.Checked = False
         mnuTreeSortNone.Checked = False
-        SaveSetting("FreeSCAN", "Settings", "SortOrder", "2") '0=name.1=QK,2=TYPE,3=NONE
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SortOrder", "2") '0=name.1=QK,2=TYPE,3=NONE
         DrawSystemTree()
     End Sub
 
@@ -8532,7 +8532,7 @@ criticerror:
         mnuTreeSortName.Checked = False
         mnuTreeSortType.Checked = False
         mnuTreeSortQK.Checked = False
-        SaveSetting("FreeSCAN", "Settings", "SortOrder", "3") '0=name.1=QK,2=TYPE,3=NONE
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SortOrder", "3") '0=name.1=QK,2=TYPE,3=NONE
         DrawSystemTree()
     End Sub
     Function GetGroupArray(ByVal intSys As Integer, ByVal SortMode As String) As Object
@@ -8692,7 +8692,7 @@ criticerror:
             Else
                 .Checked = False
             End If
-            SaveSetting("FreeSCAN", "Settings", "mnuHighlightTrunkSys", .CheckState)
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "mnuHighlightTrunkSys", .CheckState)
         End With
         DrawSystemTree()
     End Sub
@@ -8905,7 +8905,7 @@ criticerror:
     Private Sub SplitContainer1_SplitterMoved(sender As Object, e As System.Windows.Forms.SplitterEventArgs) Handles SplitContainer1.SplitterMoved
 
         If Me.Visible Then
-            SaveSetting("FreeSCAN", "Settings", "PanelWidth", Str(SplitContainer1.SplitterDistance))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "PanelWidth", Str(SplitContainer1.SplitterDistance))
         End If
     End Sub
 End Class

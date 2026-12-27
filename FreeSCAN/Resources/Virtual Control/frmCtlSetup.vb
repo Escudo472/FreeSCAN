@@ -132,8 +132,8 @@ Friend Class frmCtlSetup
             lblSiteNote.Visible = False
         End If
 
-        sngMaxScanTime = MakePositive(Val(GetSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(8))))
-        If CBool(GetSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(False))) = True Then
+        sngMaxScanTime = MakePositive(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(8))))
+        If CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(False))) = True Then
             blnNegDelay = True
         Else
             blnNegDelay = False
@@ -178,17 +178,17 @@ Friend Class frmCtlSetup
         If chkLog.Checked Then
             sBuff = 1
         End If
-        SaveSetting("FreeSCAN", "Settings", "Autolog", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Autolog", sBuff)
         sBuff = 0
         If chkHideMain.Checked Then
             sBuff = 1
         End If
-        SaveSetting("FreeSCAN", "Settings", "HideMain", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "HideMain", sBuff)
         sBuff = 0
         If chkReduceCPU.Checked Then
             sBuff = 1
         End If
-        SaveSetting("FreeSCAN", "Settings", "ReduceCPU", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "ReduceCPU", sBuff)
       
         StartCOMMS()
     End Sub
@@ -336,11 +336,11 @@ criticerror:
         optInterface(1).Checked = True  'set win interface as the default
 
         'Load up virtual control preferences
-        sBuff = GetSetting("FreeSCAN", "Settings", "Autolog", "1")
+        sBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "Autolog", "1")
         chkLog.Checked = MakeBoolean(sBuff)
-        sBuff = GetSetting("FreeSCAN", "Settings", "HideMain", "1")
+        sBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "HideMain", "1")
         chkHideMain.Checked = MakeBoolean(sBuff)
-        sBuff = GetSetting("FreeSCAN", "Settings", "ReduceCPU", "0")
+        sBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "ReduceCPU", "0")
         chkReduceCPU.Checked = MakeBoolean(sBuff)
     End Sub
 
@@ -1181,7 +1181,7 @@ criticerror:
             Call UpdateLog(Nothing, False)
             frmRecord.FinalMP3Name = Nothing
             'Should we start recording a new file?
-        ElseIf frmRecord.waveInStream Is Nothing And ActiveTransmission And Not bRecTimeout And GetSetting("FreeSCAN", "Settings", "RecOn") = "1" Then
+        ElseIf frmRecord.waveInStream Is Nothing And ActiveTransmission And Not bRecTimeout And AppSettings.GetSetting("FreeSCAN", "Settings", "RecOn") = "1" Then
 
             'Validate the recording device still exists
             intCnt = frmRecord.GetMaxDevID
@@ -1247,8 +1247,8 @@ criticerror:
             Dim sDirName As String = "\"
             Dim sDate As String = Format(Date.Now, "d")
             Dim bFailDir As Boolean = False
-            Dim RecDirName As String = GetSetting("FreeSCAN", "Settings", "LogFileDir", My.Computer.FileSystem.SpecialDirectories.MyDocuments)
-            Dim sFileName As String = GetSetting("FreeSCAN", "Settings", "RecFile", frmRecord.RecDefaultName)
+            Dim RecDirName As String = AppSettings.GetSetting("FreeSCAN", "Settings", "LogFileDir", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments))
+            Dim sFileName As String = AppSettings.GetSetting("FreeSCAN", "Settings", "RecFile", frmRecord.RecDefaultName)
             Dim sCleanDate As String = Format(Date.Now, "Short Date")
 
             sDate = Replace(sDate, "/", "-")
@@ -1362,7 +1362,7 @@ criticerror:
         Else
             strRecLog(intLogPos, 12) = strDisplay(29)
         End If
-        strRecLog(intLogPos, 11) = CStr(DateDiff(Microsoft.VisualBasic.DateInterval.Second, DateSerial(1970, 1, 1), Now)) 'save unix time for easy processing
+        strRecLog(intLogPos, 11) = CStr(DateDiff(Global.Microsoft.VisualBasic.DateInterval.Second, DateSerial(1970, 1, 1), Now)) 'save unix time for easy processing
 
     End Sub
 

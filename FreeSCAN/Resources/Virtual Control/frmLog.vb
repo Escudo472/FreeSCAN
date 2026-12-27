@@ -15,7 +15,7 @@ Friend Class frmLog
     Dim sFileHeader As String = "FSLOG0000001-53157bb5d92b819b4cb046798971c50b"
     Public sIsolationDir As String = "\Isolated"
     Dim sLogFileName As String = Nothing 'file name and path of last log file saved by user
-    Dim sLogFileDir As String = GetSetting("FreeSCAN", "Settings", "LogFileDir", Nothing) 'default directory for auto save log files
+    Dim sLogFileDir As String = AppSettings.GetSetting("FreeSCAN", "Settings", "LogFileDir", Nothing) 'default directory for auto save log files
     Public sDefaultCaption As String = "Log Viewer "
     Dim bLoadLogThreadBusy As Boolean = False
     Dim sPlayBackCmd As String = ""
@@ -442,8 +442,8 @@ criticerror:
             Next intCol
             strClip &= strBuff & vbCrLf
         Next intRow
-        My.Computer.Clipboard.Clear()
-        My.Computer.Clipboard.SetText(strClip)
+        Clipboard.Clear()
+        Clipboard.SetText(strClip)
         Exit Sub
 criticerror:
         If Err.Number <> 32755 Then 'if the user didnt click cancel
@@ -975,7 +975,7 @@ criticerror:
         'Remember the directory, autosave will go into this dir
         sLogFileDir = StripFileName(sLogFileDir)
         'If FileExists(sLogFileDir) Then
-        SaveSetting("FreeSCAN", "Settings", "LogFileDir", sLogFileDir)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "LogFileDir", sLogFileDir)
         'End If
         FileOpen(1, strFilename, OpenMode.Output)
 
@@ -1022,7 +1022,7 @@ criticerror:
             Exit Sub
         End If
 
-        sFileReader = My.Computer.FileSystem.ReadAllText(strFilename, System.Text.Encoding.UTF8)
+        sFileReader = System.IO.File.ReadAllText(strFilename, System.Text.Encoding.UTF8)
 
         sLogFileName = strFilename
         SaveFileDialog2.FileName = strFilename
