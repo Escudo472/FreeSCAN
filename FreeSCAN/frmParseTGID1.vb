@@ -36,11 +36,11 @@ Friend Class frmParseTGID
         optDelimit(3) = _optDelimit_3
         optDelimit(4) = _optDelimit_4
         strDelimit = Nothing
-        If My.Computer.Clipboard.ContainsText() = False Then
+        If Clipboard.ContainsText() = False Then
             MsgBox("The clipboard does not have any text in it.")
             Exit Sub
         End If
-        strBuff = My.Computer.Clipboard.GetText
+        strBuff = Clipboard.GetText
         If Len(strBuff) < 5 Then
             MsgBox("The clipboard does not have anything useful in it.")
             Exit Sub

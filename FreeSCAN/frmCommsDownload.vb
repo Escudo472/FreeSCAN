@@ -61,7 +61,7 @@ Friend Class frmCommsDownload
 		If blnDebug = False Then On Error Resume Next
 		Dim strPrefs() As String
 		Dim x As String
-		x = GetSetting("FreeSCAN", "Settings", "DownloadPref", "")
+		x = AppSettings.GetSetting("FreeSCAN", "Settings", "DownloadPref", "")
 		strPrefs = Split(x, ",")
 		If UBound(strPrefs) = 5 Then
             'chkClearMemory.CheckState = CShort(strPrefs(0))
@@ -70,7 +70,7 @@ Friend Class frmCommsDownload
 			chkDownloadCustomSearch.CheckState = CShort(strPrefs(3))
         End If
         chkClearMemory.CheckState = False
-        x = GetSetting("FreeSCAN", "Settings", "SortDL", "1")
+        x = AppSettings.GetSetting("FreeSCAN", "Settings", "SortDL", "1")
         If x = "0" Then
             AutoSortSystemListToolStripMenuItem.Checked = False
         Else
@@ -84,7 +84,7 @@ Friend Class frmCommsDownload
 		C = ","
 		strArray = chkClearMemory.CheckState & C & chkResume.CheckState & C & chkSysQK.CheckState & C & chkDownloadCustomSearch.CheckState & C
         strArray = strArray & "0" & C & "0"
-		SaveSetting("FreeSCAN", "Settings", "DownloadPref", strArray)
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "DownloadPref", strArray)
 	End Sub
 	Sub CheckResume()
 		Dim Response As String
@@ -1146,8 +1146,8 @@ criticerror:
             MsgBox("Nothing to copy to clipboard")
             Exit Sub
         End If
-        My.Computer.Clipboard.Clear()
-        My.Computer.Clipboard.SetText(strLog)
+        Clipboard.Clear()
+        Clipboard.SetText(strLog)
         MsgBox(Len(strLog) & " bytes copied to clipboard.")
     End Sub
 
@@ -2571,9 +2571,9 @@ CriticalError:
             MsgBox("Nothing to copy.")
             Exit Sub
         End If
-        My.Computer.Clipboard.Clear()
+        Clipboard.Clear()
 
-        My.Computer.Clipboard.SetText(strLog)
+        Clipboard.SetText(strLog)
     End Sub
 
     Public Sub mnuScannerCOMPort_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles mnuScannerCOMPort.Click
@@ -2785,7 +2785,7 @@ criticfail:
         Else
             ThisMenu.Checked = True
         End If
-        SaveSetting("FreeSCAN", "Settings", "SortDL", AutoSortSystemListToolStripMenuItem.CheckState)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SortDL", AutoSortSystemListToolStripMenuItem.CheckState)
     End Sub
     Function GetStateIndex(ByVal strState As String) As Integer
         'Takes a state index from the scanner such as AZ and returns

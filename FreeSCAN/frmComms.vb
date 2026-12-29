@@ -14,7 +14,7 @@ Friend Class Form1
 		If blnDebug = False Then On Error Resume Next
 		Dim strPrefs() As String
 		Dim x As String
-		x = GetSetting("FreeSCAN", "Settings", "UploadPref", "")
+		x = AppSettings.GetSetting("FreeSCAN", "Settings", "UploadPref", "")
 		strPrefs = Split(x, ",")
 		If UBound(strPrefs) = 5 Then
             chkUploadCustomSettings.Checked = MakeBoolean(strPrefs(0))
@@ -51,7 +51,7 @@ Friend Class Form1
 		C = ","
         strArray = chkUploadCustomSettings.Checked & C & chkAnalog.Checked & C & chkGlobalLO.Checked & C & chkSysQK.Checked & C
         strArray &= chkResume.Checked & C & "0" ' 0 is reserv
-		SaveSetting("FreeSCAN", "Settings", "UploadPref", strArray)
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "UploadPref", strArray)
 	End Sub
     Sub QGLUL396(ByRef intIndex As Integer, ByRef intSystem As Integer)
         Dim strBuff, strQGL As String
@@ -904,7 +904,7 @@ criticerror:
         Dim SysOrder(MaxSystems, 4) As String ' 0=Index, 1=Name, 2=QK, 3=Type (short string MOT2)
         'loads all sites into the list for user picking
         'determine how many systems need to be drawn
-        SortMode = GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
+        SortMode = AppSettings.GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
         SysOrder = lblSiteNote.GetSysArray(SortMode)
         intSysCnt = Val(SysOrder(0, 4))
         System.Array.Clear(intSystems, 0, intSystems.Length)
@@ -994,8 +994,8 @@ criticerror:
     End Sub
 
     Private Sub cmdCopyDownload_Click()
-        My.Computer.Clipboard.Clear()
-        My.Computer.Clipboard.SetText(strLog)
+        Clipboard.Clear()
+        Clipboard.SetText(strLog)
         MsgBox(Len(strLog) & " bytes copied to clipboard.")
     End Sub
 
@@ -2813,7 +2813,7 @@ critic:
         Dim x As Integer
         Dim SortMode As String
         Dim SysOrder(MaxSystems, 4) As String ' 0=Index, 1=Name, 2=QK, 3=Type (short string MOT2)
-        SortMode = GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
+        SortMode = AppSettings.GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
         SysOrder = lblSiteNote.GetSysArray(SortMode)
         '  System.Array.Clear(intSystems, 0, intSystems.Length)
         '   SysOrder = lblSiteNote.GetSysArray(SortMode)

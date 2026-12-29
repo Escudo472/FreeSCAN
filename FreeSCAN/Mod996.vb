@@ -2,7 +2,7 @@ Option Strict Off
 Option Explicit On
 Module Mod996
 	
-	Public Declare Function SendMessage Lib "user32.dll"  Alias "SendMessageA"(ByVal hwnd As Integer, ByVal wMsg As Integer, ByVal wParam As Integer, ByVal lParam As Short) As Integer
+	Public Declare Function SendMessage Lib "user32.dll"  Alias "SendMessageA"(ByVal hwnd As IntPtr, ByVal wMsg As Integer, ByVal wParam As IntPtr, ByVal lParam As IntPtr) As IntPtr
 
 
 	Public Const WM_PAINT As Short = &HFs

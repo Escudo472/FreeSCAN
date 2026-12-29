@@ -11,7 +11,7 @@ Module ScreenSize
 		Dim Bottom As Integer
 	End Structure
 	
-	Private Declare Function MoveWindow Lib "user32" (ByVal hwnd As Integer, ByVal x As Integer, ByVal y As Integer, ByVal nWidth As Integer, ByVal nHeight As Integer, ByVal bRepaint As Short) As Integer
+	Private Declare Function MoveWindow Lib "user32" (ByVal hwnd As IntPtr, ByVal x As Integer, ByVal y As Integer, ByVal nWidth As Integer, ByVal nHeight As Integer, ByVal bRepaint As Short) As Integer
 	
 	Private Const SPI_GETWORKAREA As Short = 48
 	

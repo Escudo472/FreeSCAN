@@ -115,7 +115,7 @@ Public Class networkserver
             ' Dim QueryString As String = e.Request.QueryString("q") ' IF Any QueryString Supplied
             Dim arrBytes() As Byte
             Dim SmallResponse(0) As Byte
-            SmallResponse(0) = Microsoft.VisualBasic.AscW(" ")
+            SmallResponse(0) = Global.Microsoft.VisualBasic.AscW(" ")
             If noReturn Then
                 arrBytes = SmallResponse
                 e.Response.Close()
@@ -365,7 +365,7 @@ Public Class networkserver
     Private Sub Form1_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         LoadUserLogonData()
         DisplayUserDB()
-        Dim OpMode As String = GetSetting("FreeSCAN", "Settings", "SecureMode", "0")
+        Dim OpMode As String = AppSettings.GetSetting("FreeSCAN", "Settings", "SecureMode", "0")
         If OpMode = "0" Then '
             btnAnyUser.Checked = True
         Else
@@ -418,7 +418,7 @@ Public Class networkserver
     End Function
     Sub SaveUserLogonData()
 
-        Dim dbPath As String = My.Computer.FileSystem.SpecialDirectories.CurrentUserApplicationData
+        Dim dbPath As String = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
         dbPath += "users.txt"
         Dim fileContents As String
         Dim delimit As String = "!@!@!@!"
@@ -433,7 +433,7 @@ Public Class networkserver
                 Next
             End If
 
-            My.Computer.FileSystem.WriteAllText(dbPath, fileContents, False)
+            System.IO.File.WriteAllText(dbPath, fileContents, System.Text.Encoding.UTF8)
         Catch ex As Exception
             Console.WriteLine("Error saving user data " & ex.Message)
         End Try
@@ -443,13 +443,13 @@ Public Class networkserver
         ''
 
 
-        Dim dbPath As String = My.Computer.FileSystem.SpecialDirectories.CurrentUserApplicationData
+        Dim dbPath As String = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
         dbPath += "users.txt"
         Dim currentRow As String()
         Dim userInfo As userData
         Try
             If FileExists(dbPath) Then
-                Using myReader As New Microsoft.VisualBasic.FileIO.TextFieldParser(dbPath)
+                Using myReader As New Global.Microsoft.VisualBasic.FileIO.TextFieldParser(dbPath)
                     myReader.TextFieldType = FileIO.FieldType.Delimited
                     myReader.SetDelimiters("!@!@!@!")
 
@@ -658,18 +658,18 @@ Public Class networkserver
     End Sub
 
     Private Sub btnAnyUser_CheckedChanged(sender As System.Object, e As System.EventArgs) Handles btnAnyUser.CheckedChanged
-        SaveSetting("FreeSCAN", "Settings", "SecureMode", "0")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SecureMode", "0")
     End Sub
 
     Private Sub RadioButton2_CheckedChanged(sender As System.Object, e As System.EventArgs) Handles RadioButton2.CheckedChanged
-        SaveSetting("FreeSCAN", "Settings", "SecureMode", "1")
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SecureMode", "1")
     End Sub
 
     Private Sub Button1_Click(sender As System.Object, e As System.EventArgs) Handles Button1.Click
         Dim ShellCode, strSite As String
         strSite = "https://itunes.apple.com/WebObjects/MZStore.woa/wa/viewSoftware?id=844590973&mt=8"
 
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", strSite, "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", strSite, "", "", 1))
 
         Me.WindowState = System.Windows.Forms.FormWindowState.Minimized
     End Sub
@@ -678,7 +678,7 @@ Public Class networkserver
         Dim ShellCode, strSite As String
         strSite = "https://www.sixspotsoftware.com"
 
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", strSite, "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", strSite, "", "", 1))
 
         Me.WindowState = System.Windows.Forms.FormWindowState.Minimized
     End Sub

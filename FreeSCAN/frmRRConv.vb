@@ -47,13 +47,13 @@ Friend Class frmRRCon
         System.Array.Clear(strCntAgency, 0, strCntAgency.Length)
         UpdateCount()
         'recall username and password
-        cnt = CInt(GetSetting("FreeSCAN", "Settings", "Saveinfo", "0"))
+        cnt = CInt(AppSettings.GetSetting("FreeSCAN", "Settings", "Saveinfo", "0"))
         If cnt = CDbl("0") Then
             txtpassword.Text = ""
             chkSavepw.CheckState = System.Windows.Forms.CheckState.Unchecked
         Else
-            txtUserName.Text = GetSetting("FreeSCAN", "Settings", "UserName", "")
-            txtpassword.Text = GetSetting("FreeSCAN", "Settings", "UserPW", "")
+            txtUserName.Text = AppSettings.GetSetting("FreeSCAN", "Settings", "UserName", "")
+            txtpassword.Text = AppSettings.GetSetting("FreeSCAN", "Settings", "UserPW", "")
             chkSavepw.CheckState = System.Windows.Forms.CheckState.Checked
         End If
 
@@ -135,11 +135,11 @@ Friend Class frmRRCon
     Private Sub chkSavepw_CheckStateChanged(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles chkSavepw.CheckStateChanged
         Select Case chkSavepw.CheckState
             Case 0
-                SaveSetting("FreeSCAN", "Settings", "SaveInfo", CStr(0))
-                SaveSetting("FreeSCAN", "Settings", "UserName", "")
-                SaveSetting("FreeSCAN", "Settings", "UserPW", "")
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "SaveInfo", CStr(0))
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "UserName", "")
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "UserPW", "")
             Case 1
-                SaveSetting("FreeSCAN", "Settings", "SaveInfo", CStr(1))
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "SaveInfo", CStr(1))
         End Select
     End Sub
 
@@ -556,11 +556,11 @@ Friend Class frmRRCon
         If CheckValid() = 0 Then Exit Sub
         'save info to registry
         If chkSavepw.CheckState = 1 Then
-            SaveSetting("FreeSCAN", "Settings", "UserName", txtUserName.Text)
-            SaveSetting("FreeSCAN", "Settings", "UserPW", txtpassword.Text)
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "UserName", txtUserName.Text)
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "UserPW", txtpassword.Text)
         Else
-            SaveSetting("FreeSCAN", "Settings", "UserName", "")
-            SaveSetting("FreeSCAN", "Settings", "UserPW", "")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "UserName", "")
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "UserPW", "")
         End If
         Disp("Connecting...")
         ActiveServ = WebServ
@@ -1109,9 +1109,9 @@ Friend Class frmRRCon
         If blnDebug = False Then On Error Resume Next
         'retrieves home settings and applies them
         Dim intProv, intCntry, intCnty As Integer
-        intCntry = Val(GetSetting("FreeSCAN", "Settings", "HomeCountry", CStr(cmbCountry.SelectedIndex)))
-        intProv = Val(GetSetting("FreeSCAN", "Settings", "HomeProvince", CStr(cmbProvince.SelectedIndex)))
-        intCnty = Val(GetSetting("FreeSCAN", "Settings", "HomeCounty", CStr(cmbCounty.SelectedIndex)))
+        intCntry = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "HomeCountry", CStr(cmbCountry.SelectedIndex)))
+        intProv = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "HomeProvince", CStr(cmbProvince.SelectedIndex)))
+        intCnty = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "HomeCounty", CStr(cmbCounty.SelectedIndex)))
         If cmbCountry.Items.Count = 0 Then
             cmdConnect_Click(cmdConnect, New System.EventArgs())
         End If
@@ -1131,9 +1131,9 @@ Friend Class frmRRCon
     Private Sub cmdSaveHome_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdSaveHome.Click
         'SAVES THE CURRENT location as the home location
         If blnDebug = False Then On Error Resume Next '
-        SaveSetting("FreeSCAN", "Settings", "HomeCountry", CStr(cmbCountry.SelectedIndex))
-        SaveSetting("FreeSCAN", "Settings", "HomeProvince", CStr(cmbProvince.SelectedIndex))
-        SaveSetting("FreeSCAN", "Settings", "HomeCounty", CStr(cmbCounty.SelectedIndex))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "HomeCountry", CStr(cmbCountry.SelectedIndex))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "HomeProvince", CStr(cmbProvince.SelectedIndex))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "HomeCounty", CStr(cmbCounty.SelectedIndex))
         Dim xt As String
         xt = "Home is where the heart is"
         xt = CStr(MsgBox("Home location saved.", MsgBoxStyle.OKOnly + MsgBoxStyle.Information, "Settings Saved"))
@@ -1141,7 +1141,7 @@ Friend Class frmRRCon
 
     Private Sub cmdSignUp_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdSignUp.Click
         Dim ShellCode As String
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", "http://www.radioreference.com/apps/register/", "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", "http://www.radioreference.com/apps/register/", "", "", 1))
 
         Me.WindowState = System.Windows.Forms.FormWindowState.Minimized
 
@@ -1173,7 +1173,7 @@ Friend Class frmRRCon
         Dim strKey As String
         Dim KeyArray() As String
         Dim x As Integer
-        strKey = GetSetting("FreeSCAN", "Settings", "Key" & strID, "-1,-1,-1")
+        strKey = AppSettings.GetSetting("FreeSCAN", "Settings", "Key" & strID, "-1,-1,-1")
         If cmbCountry.Items.Count = 0 Then
             cmdConnect_Click(cmdConnect, New System.EventArgs())
         End If
@@ -1232,7 +1232,7 @@ Friend Class frmRRCon
 
         End If
         If strSite <> "" Then
-            ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", strSite, "", "", 1))
+            ShellCode = CStr(ShellExecute(Me.Handle, "open", strSite, "", "", 1))
             'frmSystemEditor.WindowState = System.Windows.Forms.FormWindowState.Minimized
         End If
     End Sub
@@ -1261,11 +1261,11 @@ Friend Class frmRRCon
         'loads the recent file list
         Dim strBuff(4) As String
         Dim intCnt As Integer
-        strBuff(0) = GetSetting("FreeSCAN", "Settings", "Hist0", "")
-        strBuff(1) = GetSetting("FreeSCAN", "Settings", "Hist1", "")
-        strBuff(2) = GetSetting("FreeSCAN", "Settings", "Hist2", "")
-        strBuff(3) = GetSetting("FreeSCAN", "Settings", "Hist3", "")
-        strBuff(4) = GetSetting("FreeSCAN", "Settings", "Hist4", "")
+        strBuff(0) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist0", "")
+        strBuff(1) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist1", "")
+        strBuff(2) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist2", "")
+        strBuff(3) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist3", "")
+        strBuff(4) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist4", "")
         For intCnt = 0 To 4
             H1Menu(intCnt).Visible = False
             If strBuff(intCnt) <> "" Then
@@ -1303,16 +1303,16 @@ Friend Class frmRRCon
         Dim intCnt As Integer
         Dim blnFound As Boolean = False
         Dim intPos As Integer = 0
-        NameArray(0) = GetSetting("FreeSCAN", "Settings", "Hist0", "")
-        NameArray(1) = GetSetting("FreeSCAN", "Settings", "Hist1", "")
-        NameArray(2) = GetSetting("FreeSCAN", "Settings", "Hist2", "")
-        NameArray(3) = GetSetting("FreeSCAN", "Settings", "Hist3", "")
-        NameArray(4) = GetSetting("FreeSCAN", "Settings", "Hist4", "")
-        KeyArray(0) = GetSetting("FreeSCAN", "Settings", "Key0", "")
-        KeyArray(1) = GetSetting("FreeSCAN", "Settings", "Key1", "")
-        KeyArray(2) = GetSetting("FreeSCAN", "Settings", "Key2", "")
-        KeyArray(3) = GetSetting("FreeSCAN", "Settings", "Key3", "")
-        KeyArray(4) = GetSetting("FreeSCAN", "Settings", "Key4", "")
+        NameArray(0) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist0", "")
+        NameArray(1) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist1", "")
+        NameArray(2) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist2", "")
+        NameArray(3) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist3", "")
+        NameArray(4) = AppSettings.GetSetting("FreeSCAN", "Settings", "Hist4", "")
+        KeyArray(0) = AppSettings.GetSetting("FreeSCAN", "Settings", "Key0", "")
+        KeyArray(1) = AppSettings.GetSetting("FreeSCAN", "Settings", "Key1", "")
+        KeyArray(2) = AppSettings.GetSetting("FreeSCAN", "Settings", "Key2", "")
+        KeyArray(3) = AppSettings.GetSetting("FreeSCAN", "Settings", "Key3", "")
+        KeyArray(4) = AppSettings.GetSetting("FreeSCAN", "Settings", "Key4", "")
         'is this already in history? then exity
         For intCnt = 0 To 4
             If strDesc = NameArray(intCnt) Then
@@ -1329,8 +1329,8 @@ Friend Class frmRRCon
 
         'Save to registry
         For intCnt = 0 To 4
-            SaveSetting("FreeSCAN", "Settings", "Hist" & CStr(intCnt), NameArray(intCnt))
-            SaveSetting("FreeSCAN", "Settings", "Key" & CStr(intCnt), KeyArray(intCnt))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "Hist" & CStr(intCnt), NameArray(intCnt))
+            AppSettings.SaveSetting("FreeSCAN", "Settings", "Key" & CStr(intCnt), KeyArray(intCnt))
         Next
         'Reload the history menu
         If Me.Visible Then
@@ -1349,8 +1349,8 @@ Friend Class frmRRCon
         If x = 6 Then
             'erase all history
             For x = 0 To 4
-                SaveSetting("FreeSCAN", "Settings", "Hist" & CStr(x), "")
-                SaveSetting("FreeSCAN", "Settings", "Key" & CStr(x), "")
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "Hist" & CStr(x), "")
+                AppSettings.SaveSetting("FreeSCAN", "Settings", "Key" & CStr(x), "")
             Next
             'Reload the history menu
             LoadHistory()
@@ -1364,14 +1364,14 @@ Friend Class frmRRCon
    
         Try
             LoadHistory()
-            iBuff = GetSetting("FreeSCAN", "Settings", "MiscGroup", "0")
+            iBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "MiscGroup", "0")
             If iBuff = "0" Then
                 chkMiscGroup.Checked = False
             Else
                 chkMiscGroup.Checked = True
             End If
 
-            iBuff = GetSetting("FreeSCAN", "Settings", "MiscGroupIDX", "1")
+            iBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "MiscGroupIDX", "1")
             If Val(iBuff) > -1 And Val(iBuff) <= cmbNumMisc.Items.Count Then
                 cmbNumMisc.SelectedIndex = Val(iBuff)
             End If
@@ -1409,7 +1409,7 @@ Friend Class frmRRCon
                 End If
             Next
         End If
-        SaveSetting("FreeSCAN", "Settings", "SkipTag", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SkipTag", sBuff)
 
     End Sub
     Sub SaveSkipTagSelectionConv()
@@ -1432,7 +1432,7 @@ Friend Class frmRRCon
                 End If
             Next
         End If
-        SaveSetting("FreeSCAN", "Settings", "SkipTag", sBuff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "SkipTag", sBuff)
     End Sub
 
     Private Sub lstTag_KeyUp(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles lstTag.KeyUp
@@ -1447,12 +1447,12 @@ Friend Class frmRRCon
 
     Private Sub chkMiscGroup_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles chkMiscGroup.CheckedChanged
         'Save to registry
-        SaveSetting("FreeSCAN", "Settings", "MiscGroup", chkMiscGroup.CheckState)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "MiscGroup", chkMiscGroup.CheckState)
     End Sub
 
     Private Sub cmbNumMisc_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles cmbNumMisc.SelectedIndexChanged
         'Save setting
-        SaveSetting("FreeSCAN", "Settings", "MiscGroupIDX", cmbNumMisc.SelectedIndex)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "MiscGroupIDX", cmbNumMisc.SelectedIndex)
     End Sub
 
     Private Sub cmdPrevFreq_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)

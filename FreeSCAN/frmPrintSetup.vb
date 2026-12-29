@@ -58,7 +58,7 @@ Friend Class frmPrintSetup
         Me.Visible = False
         Try
             If FileExists(strKillFile) And strKillFile <> "" Then
-                My.Computer.FileSystem.DeleteFile(strKillFile)
+                System.IO.File.Delete(strKillFile)
             End If
         Catch
             'meh thats just too bad
@@ -240,7 +240,7 @@ Friend Class frmPrintSetup
         prerender.Url = New Uri("file://" & TempDir)
         prerender.ResumeLayout()
         strKillFile = TempDir
-        ' If FileExists(TempDir) Then My.Computer.FileSystem.DeleteFile(TempDir)
+        ' If FileExists(TempDir) Then System.IO.File.Delete(TempDir)
 
         '
         My.Application.DoEvents()
@@ -797,20 +797,20 @@ TerminateSub:
 
 
         'setup for fonts
-        blnFontBold = CBool(GetSetting("FreeSCAN", "Settings", "FontBold", "False"))
-        strFontName = GetSetting("FreeSCAN", "Settings", "Font", "MS Sans Serif")
-        intFontSize = Val(GetSetting("FreeSCAN", "Settings", "FontSize", "8"))
-        blnFontUl = CBool(GetSetting("FreeSCAN", "Settings", "FontUL", "False"))
-        blnFontItalic = CBool(GetSetting("FreeSCAN", "Settings", "FontItalic", "False"))
+        blnFontBold = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "FontBold", "False"))
+        strFontName = AppSettings.GetSetting("FreeSCAN", "Settings", "Font", "MS Sans Serif")
+        intFontSize = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "FontSize", "8"))
+        blnFontUl = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "FontUL", "False"))
+        blnFontItalic = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "FontItalic", "False"))
 
-        chkTrunk.CheckState = Val(GetSetting("FreeSCAN", "Settings", "chkTrunk", "1"))
+        chkTrunk.CheckState = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "chkTrunk", "1"))
 
 
 
         'conventional settings
-        strBuff = CStr(Val(GetSetting("FreeSCAN", "Settings", "ConvColCnt", CStr(6))))
+        strBuff = CStr(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "ConvColCnt", CStr(6))))
 
-        strBuff = GetSetting("FreeSCAN", "Settings", "ConvField", "1#2#3#5#12#6#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0")
+        strBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "ConvField", "1#2#3#5#12#6#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0")
         strColSet = Split(strBuff, "#")
         'apply column field settings
         If UBound(strColSet) = 20 Then
@@ -820,9 +820,9 @@ TerminateSub:
         End If
 
         'trunk settings
-        strBuff = CStr(Val(GetSetting("FreeSCAN", "Settings", "TrunkColCnt", CStr(3))))
+        strBuff = CStr(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "TrunkColCnt", CStr(3))))
 
-        strBuff = GetSetting("FreeSCAN", "Settings", "TrunkField", "1#2#3#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0")
+        strBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "TrunkField", "1#2#3#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0#0")
         strColSet = Split(strBuff, "#")
         'apply column field settings
         If UBound(strColSet) = 20 Then
@@ -869,14 +869,14 @@ TerminateSub:
         'save the current settings to the registry
         Call UpdateFieldSelection()
         'font settings
-        SaveSetting("FreeSCAN", "Settings", "FontBold", CStr(blnFontBold))
-        SaveSetting("FreeSCAN", "Settings", "Font", strFontName)
-        SaveSetting("FreeSCAN", "Settings", "FontSize", CStr(intFontSize))
-        SaveSetting("FreeSCAN", "Settings", "FontUL", CStr(blnFontUl))
-        SaveSetting("FreeSCAN", "Settings", "FontItalic", CStr(blnFontItalic))
-        'SaveSetting("FreeSCAN", "Settings", "chkCentre", CStr(chkCentre.CheckState))
-        SaveSetting("FreeSCAN", "Settings", "chkTrunk", CStr(chkTrunk.CheckState))
-        'SaveSetting("FreeSCAN", "Settings", "chkPageNum", CStr(chkPageNum.CheckState))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "FontBold", CStr(blnFontBold))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Font", strFontName)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "FontSize", CStr(intFontSize))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "FontUL", CStr(blnFontUl))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "FontItalic", CStr(blnFontItalic))
+        'AppSettings.SaveSetting("FreeSCAN", "Settings", "chkCentre", CStr(chkCentre.CheckState))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "chkTrunk", CStr(chkTrunk.CheckState))
+        'AppSettings.SaveSetting("FreeSCAN", "Settings", "chkPageNum", CStr(chkPageNum.CheckState))
 
 
 
@@ -888,17 +888,17 @@ TerminateSub:
 
             strColSet(intCnt) = strColDatType(intCnt, 0)
         Next intCnt
-        SaveSetting("FreeSCAN", "Settings", "ConvField", Join(strColSet, "#"))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "ConvField", Join(strColSet, "#"))
         'Save the state of the list boxes
         For intCnt = 0 To lstConv.Items.Count - 1
             strBUff &= lstConv.GetItemCheckState(intCnt)
         Next
-        SaveSetting("FreeSCAN", "Settings", "ConvFieldList", strBUff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "ConvFieldList", strBUff)
         strBUff = Nothing
         For intCnt = 0 To lstTGID.Items.Count - 1
             strBUff &= lstTGID.GetItemCheckState(intCnt)
         Next
-        SaveSetting("FreeSCAN", "Settings", "TGIDFieldList", strBUff)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "TGIDFieldList", strBUff)
 
         intCnt = MsgBox("Settings saved. These will be loaded by default next time.", MsgBoxStyle.OKOnly + MsgBoxStyle.Information)
         Me.Activate()
@@ -915,12 +915,12 @@ TerminateSub:
         'Applies data from strCOlDat to the two checklists
         Dim intCnt As Integer, blnCheckState As Boolean
         Dim strBuff As String
-        strBuff = GetSetting("FreeSCAN", "Settings", "ConvFieldList", "11100000000000000")
+        strBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "ConvFieldList", "11100000000000000")
         For intCnt = 0 To lstConv.Items.Count - 1
             blnCheckState = MakeBoolean(OldMid(strBuff, intCnt + 1, 1))
             lstConv.SetItemChecked(intCnt, blnCheckState)
         Next
-        strBuff = GetSetting("FreeSCAN", "Settings", "TGIDFieldList", "11100000000000000")
+        strBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "TGIDFieldList", "11100000000000000")
         For intCnt = 0 To lstTGID.Items.Count - 1
             blnCheckState = MakeBoolean(OldMid(strBuff, intCnt + 1, 1))
             lstTGID.SetItemChecked(intCnt, blnCheckState)
@@ -977,7 +977,7 @@ TerminateSub:
             blnQuickDraw = True
         End If
         'determine how many systems need to be drawn
-        SortMode = GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
+        SortMode = AppSettings.GetSetting("FreeSCAN", "Settings", "SortOrder", "0")
         SysOrder = lblSiteNote.GetSysArray(SortMode)
         intSysCnt = Val(SysOrder(0, 4))
         'INITIAL DRAW AND DESTROY - WORK AROUND FOR BUG IN MS TREE
@@ -1496,7 +1496,7 @@ EndFunction:
         Dim QKOutput(500, 6) As String
         blnAbortOp = False
         Me.UseWaitCursor = True
-        intFontSize = Val(GetSetting("FreeSCAN", "Settings", "FontSize", "8"))
+        intFontSize = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "FontSize", "8"))
         If intFontSize > 8 Then
             intFontSize = intFontSize - 8
             intColSize = intFontSize * 50

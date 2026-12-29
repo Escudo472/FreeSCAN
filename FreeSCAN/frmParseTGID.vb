@@ -42,11 +42,11 @@ Friend Class frmParse
         '3 tone
         '4 modmode
         strDelimit = Nothing
-        If My.Computer.Clipboard.ContainsText() = False Then
+        If Clipboard.ContainsText() = False Then
             MsgBox("The clipboard does not have any text in it.")
             Exit Sub
         End If
-        strBuff = My.Computer.Clipboard.GetText
+        strBuff = Clipboard.GetText
         If Len(strBuff) < 5 Then
             MsgBox("The clipboard does not have anything useful in it.")
             Exit Sub

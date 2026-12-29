@@ -257,12 +257,12 @@ Friend Class frmCtlIpod
 	Private Sub frmCtlIpod_Load(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles MyBase.Load
 		If blnDebug = False Then On Error Resume Next
 		Dim intCnt As Integer
-		blnFontBold = CBool(GetSetting("FreeSCAN", "Settings", "CON1FontBold", "False"))
-		strFontName = GetSetting("FreeSCAN", "Settings", "CON1Font", "Fixedsys")
-		intFontSize = Val(GetSetting("FreeSCAN", "Settings", "CON1FontSize", "12"))
-		blnFontUl = CBool(GetSetting("FreeSCAN", "Settings", "CON1FontUL", "False"))
-		blnFontItalic = CBool(GetSetting("FreeSCAN", "Settings", "CON1FontItalic", "False"))
-		dblFontColour = CDbl(GetSetting("FreeSCAN", "Settings", "CON1FontColour", CStr(&H0)))
+		blnFontBold = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CON1FontBold", "False"))
+		strFontName = AppSettings.GetSetting("FreeSCAN", "Settings", "CON1Font", "Fixedsys")
+		intFontSize = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "CON1FontSize", "12"))
+		blnFontUl = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CON1FontUL", "False"))
+		blnFontItalic = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CON1FontItalic", "False"))
+		dblFontColour = CDbl(AppSettings.GetSetting("FreeSCAN", "Settings", "CON1FontColour", CStr(&H0)))
 		ApplyFontStyle()
 		'    For intCnt = 0 To imgKey.Count - 1
 		'        imgKey(intCnt) = PicKeyUp(intCnt)
@@ -504,11 +504,11 @@ Friend Class frmCtlIpod
             intFontSize = .Font.Size
         End With
 
-        SaveSetting("FreeSCAN", "Settings", "CON1FontBold", CStr(blnFontBold))
-        SaveSetting("FreeSCAN", "Settings", "CON1Font", strFontName)
-        SaveSetting("FreeSCAN", "Settings", "CON1FontSize", CStr(intFontSize))
-        SaveSetting("FreeSCAN", "Settings", "CON1FontUL", CStr(blnFontUl))
-        SaveSetting("FreeSCAN", "Settings", "CON1FontItalic", CStr(blnFontItalic))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1FontBold", CStr(blnFontBold))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1Font", strFontName)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1FontSize", CStr(intFontSize))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1FontUL", CStr(blnFontUl))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1FontItalic", CStr(blnFontItalic))
 
         ApplyFontStyle()
         frmCtlSetup.Timer_Renamed.Enabled = True
@@ -522,7 +522,7 @@ Friend Class frmCtlIpod
             .ShowDialog()
             dblFontColour = System.Drawing.ColorTranslator.ToOle(.Color)
         End With
-        SaveSetting("FreeSCAN", "Settings", "CON1FontColour", CStr(dblFontColour))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CON1FontColour", CStr(dblFontColour))
         ApplyFontStyle()
         frmCtlSetup.Timer_Renamed.Enabled = True
     End Sub

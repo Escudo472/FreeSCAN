@@ -12,7 +12,7 @@ Friend Class frmRadioPref246
         Dim cnt, cnt1, introw, introwcnt As Integer
 
 
-        CheckBox1.Checked = GetSetting("FreeSCAN", "Settings", "CustAdv", False)
+        CheckBox1.Checked = AppSettings.GetSetting("FreeSCAN", "Settings", "CustAdv", False)
         Dim optbacklight1(10) As RadioButton
         optbacklight1(0) = _optBackLight1_0
         optbacklight1(1) = _optBackLight1_1
@@ -938,7 +938,7 @@ Friend Class frmRadioPref246
 
     Private Sub cmdCanuckKodes_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdCanuckKodes.Click
         Dim ShellCode As String
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", "http://ec.gc.ca/meteo-weather/default.asp?lang=En&n=1CD5BDF2-1", "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", "http://ec.gc.ca/meteo-weather/default.asp?lang=En&n=1CD5BDF2-1", "", "", 1))
     End Sub
 
     Private Sub cmdClearLOFreq_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdClearLOFreq.Click
@@ -1014,7 +1014,7 @@ Friend Class frmRadioPref246
 
     Private Sub cmdUSCodes_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdUSCodes.Click
         Dim ShellCode As String
-        ShellCode = CStr(ShellExecute(Me.Handle.ToInt32, "open", "http://www.nws.noaa.gov/nwr/coverage/county_coverage.html", "", "", 1))
+        ShellCode = CStr(ShellExecute(Me.Handle, "open", "http://www.nws.noaa.gov/nwr/coverage/county_coverage.html", "", "", 1))
     End Sub
 
     Private Sub Command1_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles Command1.Click
@@ -1870,7 +1870,7 @@ criticerror:
     Private Sub CheckBox1_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles CheckBox1.CheckedChanged
         Dim intMde As Boolean
         intMde = CheckBox1.Checked
-        SaveSetting("FreeSCAN", "Settings", "CustAdv", intMde)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CustAdv", intMde)
         grdCustAGCA.Visible = intMde
         grdCustAGCD.Visible = intMde
         grdCustP25Wait.Visible = intMde

@@ -8,9 +8,9 @@ Friend Class frmCOMPort
 	Private Sub cmbApplyComPortSettings_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmbApplyComPortSettings.Click
         'transfer COM port settings to memory
         If cmbCOMPort.Text.Length = 4 Then
-            RadioSetting(44) = Microsoft.VisualBasic.Right(cmbCOMPort.Text, 1)
+            RadioSetting(44) = Global.Microsoft.VisualBasic.Right(cmbCOMPort.Text, 1)
         Else
-            RadioSetting(44) = Microsoft.VisualBasic.Right(cmbCOMPort.Text, 2)
+            RadioSetting(44) = Global.Microsoft.VisualBasic.Right(cmbCOMPort.Text, 2)
         End If
         RadioSetting(45) = cmbPortSpeed.Text
         'input checking
@@ -33,8 +33,8 @@ Friend Class frmCOMPort
             Case Else
                 RadioSetting(45) = CStr(38400)
         End Select
-        SaveSetting("FreeSCAN", "Settings", "Port", RadioSetting(44))
-        SaveSetting("FreeSCAN", "Settings", "PortSpeed", RadioSetting(45))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Port", RadioSetting(44))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "PortSpeed", RadioSetting(45))
         Me.Visible = False
         Select Case Form1.Visible
             Case True
@@ -53,7 +53,7 @@ Friend Class frmCOMPort
                 End If
         End Select
 
-        SaveSetting("FreeSCAN", "Settings", "Careful", CStr(chkBeCareful.CheckState))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "Careful", CStr(chkBeCareful.CheckState))
     End Sub
 	
 	Private Sub cmdAbortAuto_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles cmdAbortAuto.Click
@@ -159,12 +159,12 @@ Friend Class frmCOMPort
 		cmbCOMPort.Items.Clear()
 
 
-        For Each sp As String In My.Computer.Ports.SerialPortNames
+        For Each sp As String In System.IO.Ports.SerialPort.GetPortNames()
             cmbCOMPort.Items.Add(sp)
         Next
 
 		cmbCOMPort.Text = RadioSetting(44)
-        chkBeCareful.CheckState = CShort(GetSetting("FreeSCAN", "Settings", "Careful", CStr(1)))
+        chkBeCareful.CheckState = CShort(AppSettings.GetSetting("FreeSCAN", "Settings", "Careful", CStr(1)))
 		If cmbPortSpeed.Items.Count = 0 Then
 			
 			With cmbPortSpeed

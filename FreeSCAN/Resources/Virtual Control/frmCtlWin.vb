@@ -211,7 +211,7 @@ Friend Class frmCtlWin
             picLowBatt.Visible = MakeBinary(strDisplay(19))
 
             'Audio recording
-            If GetSetting("FreeSCAN", "Settings", "RecOn") = "0" Then
+            If AppSettings.GetSetting("FreeSCAN", "Settings", "RecOn") = "0" Then
                 'is recording disabled? Then turn off all the graphics
                 PicRecord.Visible = False
                 PicRecordOff.Visible = False
@@ -253,12 +253,12 @@ Friend Class frmCtlWin
     Private Sub frmCtlWin_Load(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles MyBase.Load
         If blnDebug = False Then On Error Resume Next
         Dim intCnt As Integer
-        blnFontBold = CBool(GetSetting("FreeSCAN", "Settings", "CONFontBold", "False"))
-        strFontName = GetSetting("FreeSCAN", "Settings", "CONFont", "MS Sans Serif")
-        intFontSize = Val(GetSetting("FreeSCAN", "Settings", "CONFontSize", "8"))
-        blnFontUl = CBool(GetSetting("FreeSCAN", "Settings", "CONFontUL", "False"))
-        blnFontItalic = CBool(GetSetting("FreeSCAN", "Settings", "CONFontItalic", "False"))
-        dblFontColour = CDbl(GetSetting("FreeSCAN", "Settings", "CONFontColour", CStr(&HC000)))
+        blnFontBold = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFontBold", "False"))
+        strFontName = AppSettings.GetSetting("FreeSCAN", "Settings", "CONFont", "MS Sans Serif")
+        intFontSize = Val(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFontSize", "8"))
+        blnFontUl = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFontUL", "False"))
+        blnFontItalic = CBool(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFontItalic", "False"))
+        dblFontColour = CDbl(AppSettings.GetSetting("FreeSCAN", "Settings", "CONFontColour", CStr(&HC000)))
         ApplyFontStyle()
 
 
@@ -354,11 +354,11 @@ Friend Class frmCtlWin
             intFontSize = .Font.Size
         End With
 
-        SaveSetting("FreeSCAN", "Settings", "CONFontBold", CStr(blnFontBold))
-        SaveSetting("FreeSCAN", "Settings", "CONFont", strFontName)
-        SaveSetting("FreeSCAN", "Settings", "CONFontSize", CStr(intFontSize))
-        SaveSetting("FreeSCAN", "Settings", "CONFontUL", CStr(blnFontUl))
-        SaveSetting("FreeSCAN", "Settings", "CONFontItalic", CStr(blnFontItalic))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFontBold", CStr(blnFontBold))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFont", strFontName)
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFontSize", CStr(intFontSize))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFontUL", CStr(blnFontUl))
+        AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFontItalic", CStr(blnFontItalic))
 
         ApplyFontStyle()
 
@@ -412,7 +412,7 @@ Friend Class frmCtlWin
             End Try
 
         End With
-		SaveSetting("FreeSCAN", "Settings", "CONFontColour", CStr(dblFontColour))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "CONFontColour", CStr(dblFontColour))
 		ApplyFontStyle()
 		frmCtlSetup.Timer_Renamed.Enabled = True
 	End Sub
@@ -497,7 +497,7 @@ Friend Class frmCtlWin
 			mnuToolsNegDlyEnable.Checked = True
 		End If
 		frmCtlSetup.blnNegDelay = mnuToolsNegDlyEnable.Checked
-		SaveSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(mnuToolsNegDlyEnable.Checked))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "EnableNegDelay", CStr(mnuToolsNegDlyEnable.Checked))
 	End Sub
 	Sub UpdateMenuCaption()
 		
@@ -520,7 +520,7 @@ Friend Class frmCtlWin
 		End If
 		
 		frmCtlSetup.sngMaxScanTime = sngTime
-		SaveSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(sngTime))
+		AppSettings.SaveSetting("FreeSCAN", "Settings", "MaxScanTime", CStr(sngTime))
 		UpdateMenuCaption()
 	End Sub
 	

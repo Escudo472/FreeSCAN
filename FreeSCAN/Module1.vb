@@ -12,7 +12,7 @@ Module Module1
     Public Const HWND_NOTOPMOST As Short = -2
     Public Const FLOAT As Short = 1
     Public Const SINK As Short = 0
-    Public Declare Sub SetWindowPos Lib "user32" (ByVal hwnd As Integer, ByVal hWndInsertAfter As Integer, ByVal x As Integer, ByVal y As Integer, ByVal cX As Integer, ByVal cY As Integer, ByVal wFlags As Short)
+    Public Declare Sub SetWindowPos Lib "user32" (ByVal hwnd As IntPtr, ByVal hWndInsertAfter As IntPtr, ByVal x As Integer, ByVal y As Integer, ByVal cX As Integer, ByVal cY As Integer, ByVal wFlags As Short)
     Public Const MaxChanCopy As Integer = 2000 'maximum number of channels that can be copied into the buffer
     Public Const strCurrVer As String = ".7BCD996T" 'files without this header are considerd incompatible
     Public Const MaxSystems As Integer = 700
@@ -21,7 +21,7 @@ Module Module1
 
     Public Const SW_SHOW As Short = 1
     Public Const MaxFavs As Short = 100 'Maximum number of favourites
-    Public Declare Function ShellExecute Lib "shell32.dll" Alias "ShellExecuteA" (ByVal hwnd As Integer, ByVal lpOperation As String, ByVal lpFile As String, ByVal lpParameters As String, ByVal lpDirectory As String, ByVal nShowCmd As Short) As Integer
+    Public Declare Function ShellExecute Lib "shell32.dll" Alias "ShellExecuteA" (ByVal hwnd As IntPtr, ByVal lpOperation As String, ByVal lpFile As String, ByVal lpParameters As String, ByVal lpDirectory As String, ByVal nShowCmd As Short) As IntPtr
     Public Const MaxTrunkFreq As Integer = 6000
     Public Const MaxSearchLockout As Integer = 500
     Public Const MaxSetting As Integer = 62 'changing this will destroy compatibility with existing files
@@ -103,7 +103,7 @@ Module Module1
     Public ScannerModel As String = Nothing ' Used for virtual control
     Public strNameSPace As String
     Public MaxChan As Integer
-    Public UseCdnBias As Boolean = GetSetting("FreeSCAN", "Settings", "Canadian", "0")
+    Public UseCdnBias As Boolean = AppSettings.GetSetting("FreeSCAN", "Settings", "Canadian", "0")
     Public RRCDMode As Boolean = False ' Is the RR CD being accessed?\
     Public SkipTag(1, 3) As String 'Skip tag list, 0=Tag Alpha, 1=Tag on/off,2=Tag RR ID, 3=RSV
     Public GliDX(25, 1) As String 'Global list of system TGID lockouts 0=sysid 1=TGID
@@ -269,9 +269,9 @@ Module Module1
 
         Select Case Response
             Case 6 'yes
-                My.Computer.Clipboard.Clear()
+                Clipboard.Clear()
 
-                My.Computer.Clipboard.SetText((strLog & vbNewLine & intCode))
+                Clipboard.SetText((strLog & vbNewLine & intCode))
             Case Else
                 'do nothing
         End Select
@@ -925,8 +925,8 @@ Module Module1
     Sub InitCOMPort()
         'loads comport settings from the registry and saved them to memory
 
-        RadioSetting(44) = CStr(Val(GetSetting("FreeSCAN", "Settings", "Port", CStr(1))))
-        RadioSetting(45) = CStr(Val(GetSetting("FreeSCAN", "Settings", "PortSpeed", CStr(57600))))
+        RadioSetting(44) = CStr(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "Port", CStr(1))))
+        RadioSetting(45) = CStr(Val(AppSettings.GetSetting("FreeSCAN", "Settings", "PortSpeed", CStr(57600))))
 
     End Sub
     Function MakeItKosher(ByRef strItem As String) As String
@@ -2015,14 +2015,14 @@ Module Module1
 
         blnSendBusy = False
         If Form1.Visible = True And blnRmtCtlMode = False Then
-            strLog &= "RX: " & Microsoft.VisualBasic.Left(strbuffer, MakePositive(Len(strbuffer) - 1)) & vbNewLine & vbNewLine
+            strLog &= "RX: " & Global.Microsoft.VisualBasic.Left(strbuffer, MakePositive(Len(strbuffer) - 1)) & vbNewLine & vbNewLine
             Form1.WriteStats()
         ElseIf frmCommsDownload.Visible = True And blnRmtCtlMode = False Then
-            strLog &= "RX: " & Microsoft.VisualBasic.Left(strbuffer, MakePositive(Len(strbuffer) - 1)) & vbNewLine & vbNewLine
+            strLog &= "RX: " & Global.Microsoft.VisualBasic.Left(strbuffer, MakePositive(Len(strbuffer) - 1)) & vbNewLine & vbNewLine
             frmCommsDownload.WriteStats()
         End If
         If Len(strbuffer) > 4 Then
-            strbuffer = Microsoft.VisualBasic.Right(strbuffer, Len(strbuffer) - MakePositive(instr(strbuffer, ","))) 'remove first command response
+            strbuffer = Global.Microsoft.VisualBasic.Right(strbuffer, Len(strbuffer) - MakePositive(instr(strbuffer, ","))) 'remove first command response
             strbuffer = Replace(strbuffer, Chr(13), Nothing) 'remove CR
         End If
         SendCMD = strbuffer
@@ -2041,14 +2041,14 @@ errhandler:
         'retrieves a document from the INTERNET
 
         ' Get HTML data
-        Dim client As WebClient = New WebClient()
+        Dim client As System.Net.Http.HttpClient = New System.Net.Http.HttpClient()
 
 
         Dim strResult As String = Nothing
         Try
-            Dim data As Stream = client.OpenRead(strCMD)
-            Dim reader As StreamReader = New StreamReader(data)
-            strResult = reader.ReadLine()
+            Dim response As System.Net.Http.HttpResponseMessage = client.GetAsync(strCMD).Result
+            response.EnsureSuccessStatusCode()
+            strResult = response.Content.ReadAsStringAsync().Result.Split(New Char() {Chr(13), Chr(10)})(0)
 
         Catch
             'didnt work
@@ -2126,7 +2126,7 @@ errhandler:
     End Function
     Sub SetDLMode()
         'Sets the flag to download carefully or not depending on prefs
-        DownloadCarefully = MakeBoolean(GetSetting("FreeSCAN", "Settings", "Careful", "1"))
+        DownloadCarefully = MakeBoolean(AppSettings.GetSetting("FreeSCAN", "Settings", "Careful", "1"))
     End Sub
     Sub MarkChange()
         'When a file is changed, the current system
@@ -2186,7 +2186,7 @@ errhandler:
         Dim sBuff As String
         Dim sCmd() As String
         If Form1.msc.IsOpen = False Then Exit Sub '
-        sBuff = GetSetting("FreeSCAN", "Settings", "ForceCCO", "1")
+        sBuff = AppSettings.GetSetting("FreeSCAN", "Settings", "ForceCCO", "1")
         If sBuff = "0" Then 'user does not want this feature
             Exit Sub
         End If
@@ -2221,7 +2221,7 @@ errhandler:
 
         Dim ComPorts(255) As Integer
         Dim cnt As Integer = 0
-        For Each sp As String In My.Computer.Ports.SerialPortNames
+        For Each sp As String In System.IO.Ports.SerialPort.GetPortNames()
             If Form1.msc.PortName = sp Then
                 COMPortExists = True
                 Exit Function
